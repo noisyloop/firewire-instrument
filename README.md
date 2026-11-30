@@ -21,4 +21,8 @@ cd build
 ./first_sound
 ```
 
-The prototype generates a four-second modulated drone in `first_sound.wav` without needing an interface. Live audio, granular synthesis, MIDI and embedded firmware are planned, not implemented. Hardware research is preliminary and is not a wiring guide.
+The prototype generates a four-second modulated drone in `first_sound.wav` without needing an interface. Live audio, MIDI and embedded firmware are planned, not implemented. Hardware research is preliminary and is not a wiring guide.
+
+
+## Granular prototype
+The offline granular engine is now implemented (live audio and MIDI remain planned). Build as above, then run `./grain_demo` from the build directory to render an eight-second stereo WAV using synthetic captured input. See [hardware bring-up](docs/HARDWARE_BRINGUP.md) for the proposed converter bypass investigation. The simulated backend models analog channel counts only.
