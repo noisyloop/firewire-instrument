@@ -9,3 +9,5 @@ jobs:
       - run: cmake --build build
       - run: ctest --test-dir build --output-on-failure
       - run: cd build && ./first_sound
+
+      - run: cd build && ./grain_demo
