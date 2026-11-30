@@ -64,3 +64,6 @@ First target: stereo 48 kHz output from our C++ engine through the original DAC,
 13. ASFireWire: https://github.com/mrmidi/ASFireWire/blob/main/README.md
 
 Upstream code to investigate: https://github.com/torvalds/linux/tree/master/sound/firewire/bebob and https://github.com/alsa-project/snd-firewire-ctl-services . Keep third-party licensing and firmware provenance separate.
+
+## Physical sensing research
+See [field sensing and motion](docs/FIELD_SENSING.md) for frequency limits, coherent detection, zero-component constraints, experimental controls and safety. Actual radiated emissions and hand sensitivity are unknown. Audio Nyquist limits are not measured analog bandwidth. Prioritize native hardware characterization and original firmware investigation before replacing the controller.
