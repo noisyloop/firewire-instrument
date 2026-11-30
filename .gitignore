@@ -1,0 +1,5 @@
+build*/
+out/
+cli_out/
+*.wav
+!docs/**

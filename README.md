@@ -29,3 +29,20 @@ The offline granular engine is now implemented (live audio and MIDI remain plann
 
 ## Physical signal platform (primary direction)
 Zero additional electronic components is the design goal. Prioritize active electric-field sensing, movement detection, optical experiments and original firmware research over generic synthesis. See [field sensing experiment](docs/FIELD_SENSING.md). Run `./field_demo > field.csv` from the build directory for synthetic lock-in and motion data; no physical sensing is implemented yet.
+
+
+## Status (v0.2)
+**Software complete for a first physical test; no physical hardware has been tested.** All sensing numbers in the docs are from simulation.
+
+- DSP engine (`engine/`): reference/sweep/chirp generators, FFT + windows, filters, correlation/latency, stats/clipping, lock-in (Hann weighting, delay + ppm compensation, multichannel, phase unwrap).
+- Sensing (`sensing/`): calibration, adaptive baseline, motion, presence (hysteresis/debounce/confidence), gestures, repetition frequency.
+- Backends: Linux ALSA full-duplex (`platform/linux`), deterministic simulated backend (always labelled simulated).
+- Tools: `fwi_record record|noise|latency|sweep|thd|crosstalk` (CSV/WAV/JSON with metadata), `fwi_discover` (read-only).
+
+```sh
+./build/fwi_record record --scenario approach_retreat --seconds 16 --out-dir out      # simulated
+./build/fwi_discover                                                                  # read-only
+./build/fwi_record latency --backend alsa --device hw:CARD --attest-safe              # real hardware, after docs/SAFETY.md
+```
+Docs: [safety](docs/SAFETY.md) - [architecture](docs/ARCHITECTURE.md) - [experiment log](docs/EXPERIMENT_LOG.md) - [firmware research](docs/FIRMWARE_RESEARCH.md) - [field sensing](docs/FIELD_SENSING.md) - [research](research.md).
+Not yet implemented: optical/EM experiments, instrument-mode mapping of sensor data, oscilloscope/spectrogram GUI, firmware tooling.
