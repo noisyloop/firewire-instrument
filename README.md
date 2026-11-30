@@ -26,3 +26,6 @@ The prototype generates a four-second modulated drone in `first_sound.wav` witho
 
 ## Granular prototype
 The offline granular engine is now implemented (live audio and MIDI remain planned). Build as above, then run `./grain_demo` from the build directory to render an eight-second stereo WAV using synthetic captured input. See [hardware bring-up](docs/HARDWARE_BRINGUP.md) for the proposed converter bypass investigation. The simulated backend models analog channel counts only.
+
+## Physical signal platform (primary direction)
+Zero additional electronic components is the design goal. Prioritize active electric-field sensing, movement detection, optical experiments and original firmware research over generic synthesis. See [field sensing experiment](docs/FIELD_SENSING.md). Run `./field_demo > field.csv` from the build directory for synthetic lock-in and motion data; no physical sensing is implemented yet.
