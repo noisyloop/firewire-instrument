@@ -3,11 +3,21 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build
-      - run: cmake --build build
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+      - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
-      - run: cd build && ./first_sound
-
-      - run: cd build && ./grain_demo
+      - run: cd build && ./first_sound && ./grain_demo
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+      - run: cmake -S . -B build -DFWI_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build build -j
+      - run: ctest --test-dir build --output-on-failure

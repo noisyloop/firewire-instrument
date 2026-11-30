@@ -27,7 +27,7 @@ Map MCLK, BICK/SCLK, LRCK, ADC SDTO, DAC SDTI, format straps, reset/power-down, 
 
 ## Firmware and host protocol
 
-Linux BeBoB recognizes 410 operational ID 0x00010046 and alternate ID 0x00010058 under BridgeCo; 1814 bootloader ID 0x00010070 under M-Audio [3]. The 1814 firmware is customized and includes write-only parameters [4]. The Linux driver is host-side software, not executable device firmware. Investigate boot behavior, firmware provenance, ROM/flash part numbers and read-only captures before any modification. ASFireWire reports successful 1814 streaming and cold boot at 48 kHz [13]; this is maintainer-reported, not verified on our unit.
+Linux BeBoB recognizes the 410 under vendor BridgeCo with model IDs 0x00010046 (has a 410 spec) and 0x00010058 (NULL spec; role not stated in source); the 1814 appears as M-Audio bootloader 0x00010070 and runtime 0x00010071 [3, 14]. (Earlier text called 0x00010058 an "alternate ID"; its role is unconfirmed.) The 1814 firmware is customized and includes write-only parameters [4]. The Linux driver is host-side software, not executable device firmware. Investigate boot behavior, firmware provenance, ROM/flash part numbers and read-only captures before any modification. ASFireWire reports successful 1814 streaming and cold boot at 48 kHz [13]; this is maintainer-reported, not verified on our unit.
 
 ## Bypass architecture
 
@@ -47,6 +47,21 @@ First target: stereo 48 kHz output from our C++ engine through the original DAC,
 - [ ] Prototype DSP separately; use muted outputs and low amplitude test signals when connecting.
 - [ ] Record measured values and evidence in a revision-specific net map; no destructive cuts or firmware writes without recovery plan.
 
+## Claim register (added 2026-11-30)
+
+| Claim | Device | Rev | Status | Source | To verify |
+|---|---|---|---|---|---|
+| Model/vendor IDs above | 410, 1814 | any | confirmed (source) | kernel bebob.c [14] | observe on unit with `fwi_discover` |
+| Firmware >= 5058 lives in device flash, loaded by bootloader on a host cue | 410/1814 | fw >= 5058 | confirmed (source) | bebob_maudio.c [14] | read firmware version on unit |
+| 1814 special firmware freezes on unknown commands; mixer = direct writes 0xffc700700000.. | 1814 | any | confirmed (source) | bebob_maudio.c [14] | n/a (do not test) |
+| Converter part numbers (AK5380/AK4355/AK4381; AK5385A/AK5381/AK4358) | see table | unknown | reported | [1,2,5] | PCB inspection |
+| BridgeCo SoC includes an ARM core | DM1000? | unknown | reported, family-level, secondary | press summary [15] | markings + datasheet |
+| 48 kHz clock ratios (3.072 MHz BICK, 12.288 MHz MCLK) | any | unknown | theoretical | arithmetic | scope the board |
+| Usable analog bandwidth above 20 kHz | any | unknown | unknown | none | `sweep --control` measurement |
+| Capacitive hand sensing works through stock I/O | any | unknown | untested (simulated algorithms only) | docs/EXPERIMENT_LOG.md | physical experiment |
+
+See docs/FIRMWARE_RESEARCH.md for the detailed driver findings and docs/EXPERIMENT_LOG.md for experiments (all current numbers are simulated).
+
 ## Sources
 
 1. Contemporary M-Audio representative interview (Russian): https://3dnews.ru/editorial/m-audio-2004/
@@ -62,6 +77,9 @@ First target: stereo 48 kHz output from our C++ engine through the original DAC,
 11. AK4358 datasheet: https://dtsheet.com/doc/1246379/ak4358-english-datasheet
 12. AK4355 datasheet excerpt: https://www.datasheetq.com/pdf-html/AKM/5page/AK4355.html
 13. ASFireWire: https://github.com/mrmidi/ASFireWire/blob/main/README.md
+
+14. Linux BeBoB driver (read in full for the facts above): https://github.com/torvalds/linux/blob/master/sound/firewire/bebob/bebob.c and https://github.com/torvalds/linux/blob/master/sound/firewire/bebob/bebob_maudio.c ; unit modalias: https://github.com/torvalds/linux/blob/master/drivers/firewire/core-device.c
+15. BridgeCo media-processor press coverage (secondary, DM1100/DM1500 family): https://phys.org/news/2005-01-bridgeco-debuts-media-processors.html
 
 Upstream code to investigate: https://github.com/torvalds/linux/tree/master/sound/firewire/bebob and https://github.com/alsa-project/snd-firewire-ctl-services . Keep third-party licensing and firmware provenance separate.
 

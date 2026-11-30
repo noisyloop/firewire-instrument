@@ -15,13 +15,19 @@ public:
  std::size_t size() const noexcept{return count;}
  bool trigger(double offset,double speed,unsigned length) noexcept {
   if(count<2||!std::isfinite(offset)||!std::isfinite(speed)||std::abs(speed)>8||length<2||length>N)return false;
-  for(auto& g:grains)if(g.age>=g.length){g={double((write+N-count)%N)+std::clamp(offset,0.,1.)*(count-1),speed,0,length};return true;}return false;
+  for(auto& g:grains){
+   if(g.age>=g.length){
+    g={double((write+N-count)%N)+std::clamp(offset,0.,1.)*double(count-1),speed,0,length};
+    return true;
+   }
+  }
+  return false;
  }
  float next() noexcept {
   double sum=0;
   for(auto& g:grains)if(g.age<g.length){
-   double p=g.pos-std::floor(g.pos/N)*N;auto i=static_cast<std::size_t>(p);double frac=p-i;
-   double env=0.5-0.5*std::cos(6.283185307179586*g.age/(g.length-1));
+   double p=g.pos-std::floor(g.pos/double(N))*double(N);auto i=static_cast<std::size_t>(p);double frac=p-double(i);
+   double env=0.5-0.5*std::cos(6.283185307179586*double(g.age)/double(g.length-1));
    sum+=env*(samples[i]*(1-frac)+samples[(i+1)%N]*frac);g.pos+=g.speed;++g.age;
   }
   return static_cast<float>(std::clamp(sum/8.,-1.,1.));

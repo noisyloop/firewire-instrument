@@ -16,3 +16,6 @@ Repurpose an M-Audio FireWire 410 or 1814 as a standalone experimental instrumen
 - https://github.com/electro-smith/DaisySP
 
 The kernel driver is a host implementation, not replacement device firmware. Keep upstream licensing separate. No firmware redistribution or hardware compatibility claims yet.
+
+## Status update (2026-11-30)
+Done (software, simulated validation): DSP library, lock-in, sensing pipeline, Linux ALSA backend, recorder/characterisation CLI, read-only discovery, exports with provenance. Next: physical baseline (docs/EXPERIMENT_LOG.md "Pending"), then firmware identification (docs/FIRMWARE_RESEARCH.md). Not started: optical experiments, EM/VLF analysis, instrument-mode mapping of sensor data, GUI/oscilloscope.
